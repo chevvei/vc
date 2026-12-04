@@ -1,0 +1,44 @@
+INFO 12-02 17:49:39 [__init__.py:241] Automatically detected platform cuda.
+/home/sti/Documents/trae_projects/cv/ds昇腾/vllm-bench/benchmark_serving.py:1305: DeprecationWarning: benchmark_serving.py is deprecated and will be removed in a future version. Please use 'vllm bench serve' instead.
+  main(args)
+Namespace(backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', dataset_name='random', dataset_path=None, no_stream=False, max_concurrency=64, model='/home/sti/models/Qwen2.5-Coder-7B-Instruct', tokenizer='/home/sti/models/Qwen2.5-Coder-7B-Instruct', use_beam_search=False, num_prompts=128, logprobs=None, request_rate=inf, burstiness=1.0, seed=0, trust_remote_code=False, disable_tqdm=False, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='results', result_filename='mns64.json', ignore_eos=True, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, custom_output_len=256, custom_skip_chat_template=False, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, random_input_len=512, random_output_len=128, random_range_ratio=0.0, random_prefix_len=0, hf_subset=None, hf_split=None, hf_output_len=None, top_p=None, top_k=None, min_p=None, temperature=None, tokenizer_mode='auto', served_model_name=None, lora_modules=None, ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None)
+Starting initial single prompt test run...
+Initial test run completed. Starting main benchmark run...
+Traffic request rate: inf RPS.
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 64
+  0%|          | 0/128 [00:00<?, ?it/s]  1%|          | 1/128 [00:08<17:48,  8.41s/it]  4%|▍         | 5/128 [00:08<02:38,  1.29s/it]  7%|▋         | 9/128 [00:08<01:14,  1.61it/s] 11%|█         | 14/128 [00:09<00:39,  2.85it/s] 14%|█▍        | 18/128 [00:09<00:28,  3.89it/s] 17%|█▋        | 22/128 [00:09<00:21,  4.97it/s] 20%|██        | 26/128 [00:10<00:16,  6.04it/s] 23%|██▎       | 30/128 [00:10<00:13,  7.03it/s] 27%|██▋       | 34/128 [00:11<00:11,  7.89it/s] 30%|██▉       | 38/128 [00:11<00:10,  8.61it/s] 33%|███▎      | 42/128 [00:11<00:09,  9.18it/s] 36%|███▌      | 46/128 [00:12<00:08,  9.63it/s] 39%|███▉      | 50/128 [00:12<00:07,  9.96it/s] 42%|████▏     | 54/128 [00:12<00:07, 10.21it/s] 45%|████▌     | 58/128 [00:13<00:06, 10.39it/s] 48%|████▊     | 62/128 [00:13<00:06, 10.53it/s] 51%|█████     | 65/128 [00:17<00:22,  2.83it/s] 62%|██████▎   | 80/128 [00:17<00:06,  7.48it/s] 78%|███████▊  | 100/128 [00:17<00:01, 15.78it/s] 93%|█████████▎| 119/128 [00:17<00:00, 25.88it/s]100%|██████████| 128/128 [00:17<00:00,  7.31it/s]
+============ Serving Benchmark Result ============
+Successful requests:                     128       
+Maximum request concurrency:             64        
+Benchmark duration (s):                  17.50     
+Total input tokens:                      65513     
+Total generated tokens:                  16384     
+Request throughput (req/s):              7.31      
+Output token throughput (tok/s):         936.29    
+Total Token throughput (tok/s):          4680.13   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2008.22   
+Median TTFT (ms):                        1109.16   
+P50 TTFT (ms):                           1109.16   
+P90 TTFT (ms):                           4815.61   
+P99 TTFT (ms):                           5832.39   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          52.40     
+Median TPOT (ms):                        60.34     
+P50 TPOT (ms):                           60.34     
+P90 TPOT (ms):                           61.70     
+P99 TPOT (ms):                           65.25     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           52.40     
+Median ITL (ms):                         23.07     
+P50 ITL (ms):                            23.07     
+P90 ITL (ms):                            25.05     
+P99 ITL (ms):                            369.85    
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          8662.89   
+Median E2EL (ms):                        8591.15   
+P50 E2EL (ms):                           8591.15   
+P90 E2EL (ms):                           12561.50  
+P99 E2EL (ms):                           13667.82  
+==================================================
